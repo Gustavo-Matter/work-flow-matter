@@ -7,6 +7,7 @@
 - Plugin novo `matter-loja` 0.1.0: skill e `/app-store-audit` do app-store-compliance v2.4.0, copiados por `sync-upstream.sh`, sem hook (ADR-0014).
 - `feature-front`, `pronto` e `revisor` cobram a auditoria de loja (`/matter-loja:app-store-audit`) quando o PR de app mexe no que o item Loja da `feature-front` lista (plist, manifesto de privacidade, permissão, entitlement, IAP, exclusão de conta, versão); `iniciar-repo` habilita o `matter-loja` e copia o `store-compliance.yml` em app novo; regra 18 (ADR-0014).
 - Provedor NVIDIA (`nvidia/minimaxai/minimax-m3.1-flash`, 40 req/min) passa a ser a primeira escolha do gratuito; OpenRouter vira alternativa. `orquestrar` e `modelos.md` ganham o comando novo, a declaração do modelo no `opencode.jsonc` e o `< /dev/null`: sem ele o `opencode run` pendura (causa provável da execução pendurada de 22/10). Testado só no Mac, com um bug de uma linha.
+- Antigravity (`agy`, Gemini 4 Hydrogen, limite semanal) entra em `docs/modelos.md` como primeira escolha do gratuito; a NVIDIA vira a segunda. Comando ainda não validado (cota zerada em 04/12/2026); a skill `orquestrar` só muda depois do teste de fumaça.
 - Os modelos gratuitos do próprio OpenCode entram na escada, com limite à parte do da OpenRouter: esgotou a OpenRouter, tente o OpenCode antes do Haiku. Ainda não validados (execução pendurada em 22/10/2026); `docs/modelos.md` traz o teste de fumaça com limite de tempo.
 
 ## 0.7.0 — 28/10/2026

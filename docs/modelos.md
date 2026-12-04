@@ -4,7 +4,7 @@ Quem faz o quê. Regra e porquê no [ADR-0010](adr/0010-opus-orquestra-modelos-g
 
 ## Prioridade
 
-**O modelo gratuito é sempre a primeira escolha.** Só sobe para o Haiku (e dele para o Sonnet) por um destes motivos, **registrado na sub-issue**: duas tentativas sem passar no gate ou na revisão; limites gratuitos do dia esgotados (o da OpenRouter e o do próprio OpenCode); segredo, `.env` ou dado de usuário; ferramenta que o OpenCode não tem (Linear).
+**O modelo gratuito é sempre a primeira escolha.** Só sobe para o Haiku (e dele para o Sonnet) por um destes motivos, **registrado na sub-issue**: duas tentativas sem passar no gate ou na revisão; limites gratuitos esgotados (o semanal do Antigravity, o da NVIDIA, o da OpenRouter e o do próprio OpenCode); segredo, `.env` ou dado de usuário; ferramenta que o OpenCode não tem (Linear).
 
 ## Papéis
 
@@ -21,13 +21,31 @@ Quem faz o quê. Regra e porquê no [ADR-0010](adr/0010-opus-orquestra-modelos-g
 
 Escala: duas tentativas que não passam no gate ou na revisão sobem um degrau. Nunca suba direto para o Opus sem tentar o degrau abaixo, a não ser que a tarefa seja de desenho.
 
-## Gratuito: NVIDIA (primeira escolha)
+## Gratuito: Antigravity (primeira escolha)
+
+CLI `agy` (v1.5.24, em `~/.local/bin/agy`), modelos Gemini 4 Hydrogen da conta Google. O limite é **semanal**, não diário: confira com `agy usage` antes de disparar (em 04/12/2026: 0% restante, renova em 09/12/2026 20:20 UTC). Esgotado, siga para a NVIDIA abaixo.
+
+| Modelo | Uso | Testado |
+|---|---|---|
+| `gemini-4-hydrogen-medium` | Código com brief fechado: primeira escolha | — |
+| `gemini-4-hydrogen-high` | Brief maior ou que falhou uma vez no `medium` | — |
+| `gemini-4-hydrogen-low`, `gemini-4-hydrogen-xhigh` | — | — |
+
+Disparo sem interação, na raiz do worktree:
+
+```bash
+agy -p "$(cat <brief.md>)" --model gemini-4-hydrogen-medium --mode auto < /dev/null > <log> 2>&1
+```
+
+**Ainda não validado:** o comando segue o `agy --help`, mas o teste de fumaça da skill `orquestrar` não rodou porque a cota estava zerada. Rode-o quando a cota renovar e registre aqui o tempo e se `--mode auto` basta para editar sem pedir permissão.
+
+## Gratuito: NVIDIA (segunda escolha)
 
 Provedor `nvidia` do OpenCode v2, chave `NVIDIA_API_KEY` (build.nvidia.com), **40 requisições por minuto**; teto diário não confirmado.
 
 | Modelo | Contexto | Uso | Testado |
 |---|---|---|---|
-| `nvidia/minimaxai/minimax-m3.1-flash` | 1M | Código: primeira escolha | ✓ Mac (v2.0.31, 28/10/2026): bug de uma linha em 11 s e 39 s |
+| `nvidia/minimaxai/minimax-m3.1-flash` | 1M | Código: primeira escolha da NVIDIA | ✓ Mac (v2.0.31, 28/10/2026): bug de uma linha em 11 s e 39 s |
 | `deepseek-ai/deepseek-v4.1-flash`, `z-ai/glm-5.3-flash`, `poolside/laguna-xs-2.1` | 1M, 1M, 262k | Candidatos | Sem resposta em 60 s na API (28/10/2026): repetir antes de usar |
 | `moonshotai/kimi-k2.6`, `nvidia/nemotron-3-super-120b-a12b` | — | — | 404 para a conta |
 
@@ -99,7 +117,7 @@ OpenRouter `:free` (a NVIDIA está na seção dela, acima):
 
 - Cada passo do agente é uma requisição: uma edição trivial gastou 6. Requisição que falha também conta.
 - Com 50/dia cabem poucas tarefas pequenas. Se o gratuito virar o executor principal, os US$ 10 se pagam.
-- Acabou o limite da NVIDIA ou da OpenRouter: tente o outro provedor e os modelos gratuitos do próprio OpenCode (seção abaixo) antes de subir. Esgotados todos, o próximo degrau é o Haiku, não o Opus.
+- Acabou o limite do Antigravity, da NVIDIA ou da OpenRouter: tente o próximo provedor e os modelos gratuitos do próprio OpenCode (seção abaixo) antes de subir. Esgotados todos, o próximo degrau é o Haiku, não o Opus.
 
 ## Privacidade
 
